@@ -62,6 +62,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("flattenRides", (months) => (months || []).flatMap((m) => m.data.rides || []));
 
   eleventyConfig.addFilter("upcoming", (rides) => (rides || []).filter((r) => rideDateISO(r.date) >= todayISO));
+  eleventyConfig.addFilter("firstWithLeader", (rides) => (rides || []).find((r) => r.leader));
   eleventyConfig.addFilter("past", (rides) => (rides || []).filter((r) => rideDateISO(r.date) < todayISO));
   eleventyConfig.addFilter("sortByDate", (rides) =>
     [...(rides || [])].sort((a, b) => rideDateISO(a.date).localeCompare(rideDateISO(b.date)))
