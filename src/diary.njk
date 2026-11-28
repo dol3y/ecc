@@ -46,7 +46,7 @@ description: "Upcoming and past rides and events from Edmonton Cycle Club — so
 <section class="diary-section">
   <h2>Past rides and events</h2>
   {% for month in collections.diaryMonth %}
-    {% set pastRides = month.data.rides | published | past %}
+    {% set pastRides = month.data.rides | published | past | sortByDate | reverse %}
     {% if pastRides.length %}
       <div class="diary-month">
         <h3>{{ month.data.month | formatMonth }}</h3>
