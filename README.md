@@ -3,7 +3,7 @@
 Static site built with [Eleventy](https://www.11ty.dev/). Current pages:
 Home, Diary, About, Code of Conduct, Newsletters, Frequent Flyers. The rest
 of the original site (ride reports, guidance/activities pages, links,
-archive) is still to come — see `PLAN.md` for the full roadmap.
+archive) is still to come — see `PLAN.org` for the full roadmap.
 
 ## Working locally
 
@@ -51,7 +51,7 @@ rides:
   sorted chronologically, soonest first) and **"Past rides and events"**
   (unchanged month-grouped, newest-month-first layout). The cutoff between
   the two is today's date *as of the last build* — the site rebuilds daily
-  via a scheduled GitHub Actions run (see `PLAN.md`) so this advances on
+  via a scheduled GitHub Actions run (see `PLAN.org`) so this advances on
   its own without needing a content push.
 
 ## Adding a newsletter
