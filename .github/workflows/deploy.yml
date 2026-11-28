@@ -6,12 +6,13 @@ on:
   workflow_dispatch:
   schedule:
     # Daily rebuild so the diary's upcoming/past ride split (a build-time
-    # cutoff) advances even on days with no content push. 06:25 UTC is
-    # safely past midnight UK time (BST is UTC+1) so the date has rolled
-    # over for users before this runs. Off the top of the hour on purpose —
-    # GitHub Actions schedules runs on the hour are the most likely to be
-    # delayed/dropped under load.
-    - cron: "25 6 * * *"
+    # cutoff, computed in UTC) advances as soon as possible after the date
+    # rolls over. 00:07 UTC — just past midnight, and off both the top of
+    # the hour and midnight itself, since those are the most contended
+    # moments for GitHub Actions' scheduler and the most likely to be
+    # delayed. (06:25 UTC, used previously, was consistently firing 9-11
+    # hours late — see PLAN.org.)
+    - cron: "7 0 * * *"
 
 permissions:
   contents: read

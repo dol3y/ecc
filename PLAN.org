@@ -511,13 +511,39 @@ pages. Built as:
   below it), a people/credits card reusing the diary's existing
   paper-raised-card look, and a two-column Newer/Older pager.
 
+* Status update 2026-11-28
+
+1. *Diary sync + archive growth*: re-fetched the live site (~diary.html~
+   and ~rides_2026.html~) and found several entries that had drifted —
+   October time corrections (18th and 25th), November rides that had
+   moved on from their drafted plans (1st, 8th, 15th postponed to 29th,
+   22nd), and six newly-published ride reports (11/18/25 Oct, 1/8/22 Nov).
+   December's three diary events were also added. 7 Jun, 19 Jul, 9 Aug
+   and 16 Aug ride reports remain "To be supplied" placeholders on the
+   live site — still not migrated.
+2. *Diary display improvements*: past rides within a month now sort
+   newest-first (months were already newest-first, but rides inside a
+   month were still ascending). The next upcoming entry that has a
+   ~leader~ (skipping meetings/socials) gets a "Next ride" badge and
+   accent styling — new ~firstWithLeader~ filter in ~.eleventy.js~, used
+   in ~diary.njk~.
+3. *Daily cron moved again*: confirmed via the public GitHub Actions API
+   that the 06:25 UTC cron (set 2026-10-19) was firing consistently
+   *9-11 hours late* (e.g. 15:40-17:24 UTC across four consecutive days),
+   not just occasionally delayed. Since the diary's upcoming/past cutoff
+   is computed in UTC at build time, moved the cron to *00:07 UTC* —
+   as close to midnight as practical while staying off both the top of
+   the hour and midnight itself (the most contended scheduling moments).
+   Not yet independently confirmed that 00:07 fires on time; check the
+   public Actions API again next session.
+4. This document itself was converted from Markdown (~PLAN.md~) to this
+   org file at the user's request.
+
 * Next step when resuming
-No infra work left to build. Confirmations still outstanding: (1) does the
-06:25 UTC cron actually fire now (check the public Actions API, same
-method as before — ~gh~ is still unauthenticated in this environment), and
-(2) nothing else pending on the SEO side beyond the ~og:image~ follow-up
-above. Content-wise: either keep building out the remaining deferred pages
-(guidance, activities, links, archive) following the established pattern,
-migrate 2021–2025 ride reports if the user wants the full archive, or close
-out the WhatsApp placeholder if the user has the real invite link by then.
-DNS cutover stays a separate, later, explicit-sign-off step.
+No infra work left to build beyond confirming the 00:07 UTC cron (see
+above). Content-wise: either keep building out the remaining deferred
+pages (guidance, activities, links, archive) following the established
+pattern, migrate 2021–2025 ride reports if the user wants the full
+archive, or close out the WhatsApp placeholder if the user has the real
+invite link by then. DNS cutover stays a separate, later, explicit-sign-off
+step.
