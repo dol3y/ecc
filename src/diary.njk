@@ -29,11 +29,12 @@ description: "Upcoming and past rides and events from Edmonton Cycle Club — so
 </p>
 
 {% set upcomingConfirmed = collections.diaryMonth | flattenRides | published | upcoming | sortByDate %}
+{% set nextRide = upcomingConfirmed | firstWithLeader %}
 
 <section class="diary-section">
   <h2>Upcoming rides and events</h2>
   <div class="ride-list">
-    {% for ride in upcomingConfirmed %}{{ rideCard(ride) }}{% endfor %}
+    {% for ride in upcomingConfirmed %}{{ rideCard(ride, ride === nextRide) }}{% endfor %}
     {% if site.showDrafts %}
       {% for ride in collections.diaryMonth | flattenRides | draftsOnly | upcoming | sortByDate %}{{ rideCard(ride) }}{% endfor %}
     {% endif %}

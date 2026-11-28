@@ -1,10 +1,13 @@
-{% macro rideCard(ride) %}
+{% macro rideCard(ride, isNext) %}
   {% set struck = ride.status == "cancelled" or ride.status == "postponed" %}
-  <article class="ride-card ride-card--{{ ride.status or 'confirmed' }}{% if ride.draft %} ride-card--draft{% endif %}">
+  <article class="ride-card ride-card--{{ ride.status or 'confirmed' }}{% if ride.draft %} ride-card--draft{% endif %}{% if isNext %} ride-card--next{% endif %}">
     <div class="ride-card__header">
       <p class="ride-card__date{% if struck %} is-struck{% endif %}">
         {{ ride.dateLabel or (ride.date | formatDate) }}
       </p>
+      {% if isNext %}
+        <span class="ride-card__badge ride-card__badge--next">Next ride</span>
+      {% endif %}
       {% if ride.status == "cancelled" %}
         <span class="ride-card__badge ride-card__badge--cancelled">Cancelled</span>
       {% elif ride.status == "postponed" %}
