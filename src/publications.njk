@@ -1,0 +1,59 @@
+---
+title: Publications
+layout: layouts/base.njk
+permalink: /publications/
+description: "Newsletters and AGM minutes from Edmonton Cycle Club, our friendly leisure cycling club in Enfield, North London, with news and updates on social, non-competitive rides."
+newsletters:
+  - issue: "Autumn 2025"
+    file: "newsletter202510.pdf"
+  - issue: "Spring 2025"
+    file: "newsletter202503.pdf"
+  - issue: "Winter 2024/25"
+    file: "newsletter202411.pdf"
+  - issue: "Summer 2024"
+    file: "newsletter202407.pdf"
+  - issue: "Winter 2024"
+    file: "newsletter202402.pdf"
+  - issue: "Summer/Autumn 2023"
+    file: "newsletter202310.pdf"
+  - issue: "Spring 2023"
+    file: "newsletter202302.pdf"
+agmMinutes:
+  - year: 2025
+    file: "AGM2025.pdf"
+  - year: 2024
+    file: "AGM2024.pdf"
+  - year: 2023
+    file: "AGM2023.pdf"
+---
+<h1>Publications</h1>
+
+<details class="publications-section">
+  <summary class="publications-section__toggle">
+    <h2>Newsletters</h2>
+    <span class="publications-section__description">Our club newsletter, in PDF format. Latest issue first.</span>
+  </summary>
+
+  <ul class="file-list">
+    {% for n in newsletters %}
+      <li><a href="{{ ('/documents/' + n.file) | url }}" target="_blank" rel="noopener">{{ n.issue }}</a></li>
+    {% endfor %}
+  </ul>
+
+  <p class="publications-section__archive-link"><a href="{{ '/publications/archive/' | url }}#newsletters">See older newsletters &rarr;</a></p>
+</details>
+
+<details class="publications-section">
+  <summary class="publications-section__toggle">
+    <h2>AGM Minutes</h2>
+    <span class="publications-section__description">Minutes of the club's Annual General Meeting, in PDF format. Only available from 2011 onwards.</span>
+  </summary>
+
+  <ul class="file-list">
+    {% for m in agmMinutes %}
+      <li><a href="{{ ('/documents/' + m.file) | url }}" target="_blank" rel="noopener">{{ m.year }}</a></li>
+    {% endfor %}
+  </ul>
+
+  <p class="publications-section__archive-link"><a href="{{ '/publications/archive/' | url }}#agm-minutes">See older AGM minutes &rarr;</a></p>
+</details>

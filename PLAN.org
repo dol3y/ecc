@@ -539,11 +539,130 @@ pages. Built as:
 4. This document itself was converted from Markdown (~PLAN.md~) to this
    org file at the user's request.
 
+* Status update 2026-11-29
+
+1. *Ride report archive migration completed* (happened just before this
+   session, via a branch merged as PR #18): the full back-catalogue was
+   migrated — ~~2021–2025 deferred~~ is no longer true. ~src/ride-reports/~
+   now holds *903 reports, 1998–2025*. The "Next step when resuming" note
+   below this update is current; the one that used to live here (about
+   migrating 2021–2025 "if the user wants the full archive") is stale and
+   superseded by this.
+2. *Newsletters page renamed to Publications*, and expanded to also carry
+   AGM minutes (previously nowhere on the new site):
+   - ~src/newsletters.njk~ → ~src/publications.njk~ (~/publications/~).
+     AGM minutes pulled from the live site's ~archive.html~ and added as a
+     second section. Both sections are foldable (~<details>~, closed by
+     default) with the section description visible even when folded (sits
+     inside ~<summary>~, not hidden content) — matches the existing no-JS
+     ~<details>~ nav pattern rather than inventing a new interaction style.
+   - *Only the last ~3 years show on the main page* (2023–2025 for both
+     newsletters and AGM minutes); everything older moved to a new
+     ~src/publications-archive.njk~ (~/publications/archive/~), linked
+     from the bottom of each expanded section. 39 newsletter PDFs + 10 AGM
+     PDFs fetched from the live site and verified as real PDFs (one dead
+     link found and skipped: issue 59 "Spring 2014" 404s on the live site
+     itself, matching the existing policy of not replicating known-broken
+     links).
+3. *Ride Reports archive given its own page, mirroring the Publications
+   Archive pattern* — and this fixed a real, previously-unnoticed
+   performance problem, not just an organisation one. The old
+   ~partials/ride-report-archive.njk~ embedded the *entire* year-grouped
+   list of all 903 reports, inline, on *every single ride report page*
+   (confirmed: one report page was 227KB with ~900 duplicated ~<li>~
+   entries). Replaced with: a new standalone ~src/ride-reports-archive.njk~
+   (~/ride-reports/archive/~) holds the one real copy of that list (reusing
+   the existing ~rideReportsByYear~ collection, unchanged); every report
+   page now just has a one-line link to it. Result: report pages dropped
+   to ~6KB each, and a full local build dropped from ~13s to under 1s.
+   The old partial file was deleted (no longer referenced anywhere).
+4. *Homepage stale-content bug found and fixed*: ~src/index.njk~'s "What's
+   new" box hardcoded ~"Latest diary entries: November 2026."~ as plain
+   text — already wrong (December's diary entries existed, see 2026-11-28
+   above) and guaranteed to silently re-go-stale every month going
+   forward. Changed to compute the latest month from the ~diaryMonth~
+   collection (~collections.diaryMonth[0]~, already sorted newest-first)
+   via the existing ~formatDate~ filter, so it can't drift out of sync
+   again.
+5. *Link checker added to CI*: new ~.github/workflows/link-check.yml~ runs
+   [[https://github.com/linkinator/linkinator][linkinator]] (added as a
+   devDependency) against the built ~_site/~ — every internal *and*
+   external link, recursively. Runs on push to ~main~, weekly (catches
+   third-party link rot even with no content change), and via manual
+   dispatch — deliberately a *separate* workflow from ~deploy.yml~ so a
+   flaky/dead third-party link never blocks a deploy. Exposed locally too
+   as ~npm run check-links~ (run after ~npm run build~).
+   - *First run already earned its keep*: caught 4 genuinely broken
+     internal links in migrated ride-report content — four old reports
+     (2011/2013/2014 AGM write-ups, plus one 2012 report) used relative
+     ~./documents/...~ links, which resolved correctly on the old flat-file
+     site but break once a report has its own nested URL
+     (~/ride-reports/<slug>/documents/...~, which doesn't exist). Fixed the
+     three AGM ones to use ~{{ '/documents/AGMxxxx.pdf' | url }}~ (added
+     ~templateEngineOverride: njk,md~ to each, same pattern as
+     ~frequent-flyers.md~). The 2012 report's two linked documents
+     (~120619FCC.pdf~, ~120628FCC.pdf~, about a train complaint) are
+     genuinely gone from the live site too (confirmed 404 there as well) —
+     dropped the dead links from the prose rather than leave them dangling,
+     matching the existing "don't replicate/preserve known-dead links"
+     policy used elsewhere in the ride report migration.
+   - *Known noisy/false-positive sources, already excluded via ~--skip~*:
+     the site's own production domain (~dol3y.github.io~ — redundant with
+     the local relative-link check, and caused 429 rate-limiting against
+     the *real* live site when not excluded), the WhatsApp placeholder,
+     and ~mailto:~/~tel:~ links.
+   - *~streetmap.co.uk~ venue links — found broken, root-caused, fixed
+     same day*: initially reported above (and to the user) as "that
+     mapping service looks discontinued site-wide" — *that diagnosis was
+     wrong*. The user pointed out the links worked fine for them in a
+     browser, which prompted a closer look: the old
+     ~map.srf?x=<easting>&y=<northing>~ URL form is still live and returns
+     the *correct map page content*, but with an HTTP ~404~ status (a bug
+     on streetmap.co.uk's end, not a dead page) — invisible to a human in
+     a browser (which just renders the body), but correctly flagged as
+     broken by ~check-links~ and by anything else that checks the status
+     code (link previews, uptime monitors, etc). streetmap.co.uk's current
+     canonical form, ~map?X=<easting>&Y=<northing>&A=Y&Z=110~, returns a
+     clean ~200~ for the same location. Fixed: all 69 ~map.srf~ links
+     across ~src/diary/*.md~ (every month, every ride) mechanically
+     rewritten to the ~map?X=...~ form — confirmed via ~check-links~ that
+     all 69 now resolve. README's "Adding this month's rides" section
+     updated with the correct URL form so this doesn't get reintroduced.
+     *Lesson:* a `404` from a link checker is strong evidence, but "user
+     says it works in their browser" is stronger — worth a closer look
+     (checking actual response body/status, not just trusting the first
+     diagnosis) before writing it off as a dead third-party service.
+   - *Minor, still unresolved*: a handful of old ride reports (various
+     years) link out to
+       small third-party sites/blogs/businesses that have since gone
+       offline — normal link rot in historical content, lower priority.
+     - *Probably false positives, left alone*: a few ~403~s on large
+       institutional sites (council/government/heritage) are more likely
+       that site's bot-blocking than a genuinely dead page.
+6. *Cron timing — decision: leave it as-is.* Checked the public Actions
+   API again as planned: the 00:07 UTC cron (set 2026-11-28) fired at
+   07:05 UTC on 2026-11-29 — *still ~7 hours late*, the same symptom as
+   the two previous cron times tried (06:00, then 06:25). This now looks
+   like a GitHub Actions platform characteristic (scheduled runs delayed
+   under load) rather than something fixable by picking a different
+   minute. Explicit decision: *stop chasing this* — the only consequence
+   is the diary's upcoming/past boundary lagging by some hours, which is
+   low-impact, and not worth a fourth cron-time guess or a switch to an
+   external trigger unless it gets meaningfully worse.
+7. =README.md= brought up to date with all of the above (page list, new
+   "Adding a newsletter"/"Adding AGM minutes" sections, the ride-report
+   archive page, the Markdown-link-to-a-PDF gotcha, a new "Checking links"
+   section, and the ~streetmap.co.uk~/third-party-rot items added to
+   "Known follow-up").
+
 * Next step when resuming
-No infra work left to build beyond confirming the 00:07 UTC cron (see
-above). Content-wise: either keep building out the remaining deferred
-pages (guidance, activities, links, archive) following the established
-pattern, migrate 2021–2025 ride reports if the user wants the full
-archive, or close out the WhatsApp placeholder if the user has the real
-invite link by then. DNS cutover stays a separate, later, explicit-sign-off
-step.
+No infra work left to build (the ~streetmap.co.uk~ venue links are fixed —
+see above). Content-wise, in rough priority order: (1) close out the
+WhatsApp placeholder if the user has the real invite link by then, (2) an
+OG/share image, (3) triage the minor third-party link rot in old ride
+reports surfaced by ~check-links~, (4) keep building out the remaining
+deferred pages (guidance, activities, links) following the established
+pattern if the user wants the rest of the old site rebuilt. DNS cutover
+stays a separate, later, explicit-sign-off step (user is gathering cPanel
+hosting details from webhosting.uk.com as an alternative to GitHub Pages,
+as of this session).

@@ -22,7 +22,7 @@ module.exports = {
   nav: [
     { label: "Diary", href: "/diary/" },
     { label: "Ride Reports", dynamicHref: "latestRideReport" },
-    { label: "Newsletters", href: "/newsletters/" },
+    { label: "Publications", href: "/publications/" },
     { label: "Frequent Flyers", href: "/frequent-flyers/" },
     { label: "About", href: "/about/" },
   ],

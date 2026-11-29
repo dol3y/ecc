@@ -6,10 +6,12 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
-    "build:drafts": "SHOW_DRAFTS=true eleventy --serve"
+    "build:drafts": "SHOW_DRAFTS=true eleventy --serve",
+    "check-links": "linkinator _site --recurse --silent --skip \"dol3y.github.io,chat.whatsapp.com,^mailto:,^tel:\""
   },
   "devDependencies": {
     "@11ty/eleventy": "^2.0.1",
+    "linkinator": "^6.1.2",
     "luxon": "^3.4.4"
   }
 }

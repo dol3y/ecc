@@ -1,0 +1,107 @@
+---
+title: Publications Archive
+layout: layouts/base.njk
+permalink: /publications/archive/
+description: "Archive of older newsletters and AGM minutes from Edmonton Cycle Club."
+newslettersArchive:
+  - issue: "Autumn 2022"
+    file: "newsletter202211.pdf"
+  - issue: "Winter 2021/22"
+    file: "newsletter202201.pdf"
+  - issue: "Summer 2021"
+    file: "newsletter202106.pdf"
+  - issue: "Winter 2020/21"
+    file: "newsletter202012.pdf"
+  - issue: "Spring 2020"
+    file: "newsletter202004.pdf"
+  - issue: "Summer 2019"
+    file: "newsletter201906.pdf"
+  - issue: "Winter 2018/19"
+    file: "newsletter201901.pdf"
+  - issue: "Autumn 2018"
+    file: "newsletter201810.pdf"
+  - issue: "Summer 2018"
+    file: "newsletter201807.pdf"
+  - issue: "Spring 2018"
+    file: "newsletter201804.pdf"
+  - issue: "Winter 2017/18"
+    file: "newsletter201712.pdf"
+  - issue: "Autumn 2017"
+    file: "newsletter201709.pdf"
+  - issue: "Summer 2017"
+    file: "newsletter201706.pdf"
+  - issue: "Spring 2017"
+    file: "newsletter201703.pdf"
+  - issue: "Winter 2016/17"
+    file: "newsletter201612.pdf"
+  - issue: "Autumn 2016"
+    file: "newsletter201609.pdf"
+  - issue: "Summer 2016"
+    file: "newsletter201606.pdf"
+  - issue: "Spring 2016"
+    file: "newsletter201603.pdf"
+  - issue: "Winter 2015/16"
+    file: "newsletter201512.pdf"
+  - issue: "Autumn 2015"
+    file: "newsletter201510.pdf"
+  - issue: "Summer 2015"
+    file: "newsletter201506.pdf"
+  - issue: "Spring 2015"
+    file: "newsletter201503.pdf"
+  - issue: "Winter 2014/15"
+    file: "newsletter201412.pdf"
+  - issue: "Autumn 2014"
+    file: "newsletter1409.pdf"
+  - issue: "Summer 2014"
+    file: "newsletter201406.pdf"
+  - issue: "Winter 2013/14"
+    file: "newsletter201312.pdf"
+  - issue: "Autumn 2013"
+    file: "newsletter201310.pdf"
+  - issue: "Summer 2013"
+    file: "newsletter201306.pdf"
+  - issue: "Spring 2013"
+    file: "newsletter201303.pdf"
+  - issue: "Autumn 2012"
+    file: "newsletter201210.pdf"
+  - issue: "Summer 2012"
+    file: "newsletter201206.pdf"
+  - issue: "Spring 2012"
+    file: "newsletter201203.pdf"
+  - issue: "Winter 2011/12"
+    file: "newsletter201112b.pdf"
+agmArchive:
+  - year: 2018
+    file: "AGM2018.pdf"
+  - year: 2016
+    file: "AGM2016.pdf"
+  - year: 2015
+    file: "AGM2015.pdf"
+  - year: 2014
+    file: "AGM2014.pdf"
+  - year: 2013
+    file: "AGM2013.pdf"
+  - year: 2012
+    file: "AGM2012.pdf"
+  - year: 2011
+    file: "AGM2011.pdf"
+---
+<p><a href="{{ '/publications/' | url }}">&larr; Back to Publications</a></p>
+
+<h1>Publications Archive</h1>
+
+<h2 id="newsletters">Newsletters Archive</h2>
+
+<ul class="file-list">
+  {% for n in newslettersArchive %}
+    <li><a href="{{ ('/documents/' + n.file) | url }}" target="_blank" rel="noopener">{{ n.issue }}</a></li>
+  {% endfor %}
+</ul>
+
+<h2 id="agm-minutes">AGM Minutes Archive</h2>
+
+<ul class="file-list">
+  {% for m in agmArchive %}
+    <li><a href="{{ ('/documents/' + m.file) | url }}" target="_blank" rel="noopener">{{ m.year }}</a></li>
+  {% endfor %}
+</ul>

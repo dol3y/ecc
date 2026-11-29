@@ -5,7 +5,7 @@ layout: layouts/base.njk
 {%- set newer = collections.rideReport | getNextCollectionItem %}
 
 <article class="ride-report">
-  {% include "partials/ride-report-archive.njk" %}
+  <p class="ride-report__archive-link"><a href="{{ '/ride-reports/archive/' | url }}">Browse all ride reports &rarr;</a></p>
 
   <p class="ride-report__date">{{ date | formatDate }}</p>
   <h1>

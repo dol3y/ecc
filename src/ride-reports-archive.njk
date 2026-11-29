@@ -1,0 +1,27 @@
+---
+title: Ride Reports Archive
+layout: layouts/base.njk
+permalink: /ride-reports/archive/
+description: "Full archive of Edmonton Cycle Club ride reports, browsable by year, from 1998 to today."
+---
+<p><a href="{{ latestRideReportUrl | url }}">&larr; Back to the latest ride report</a></p>
+
+<h1>Ride Reports Archive</h1>
+
+<nav class="ride-archive-page" aria-label="Ride report archive">
+  {% for group in collections.rideReportsByYear %}
+    <details class="ride-archive__year"{% if loop.first %} open{% endif %}>
+      <summary>{{ group.year }}</summary>
+      <ul>
+        {% for report in group.reports %}
+          <li>
+            <a href="{{ report.url | url }}">
+              <span class="ride-archive__date">{{ report.date | formatDate("d LLL") }}</span>
+              {{ report.data.title }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+</nav>

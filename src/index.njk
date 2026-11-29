@@ -44,7 +44,7 @@ description: "Friendly, inclusive leisure cycling club in Enfield, North London 
     <h2>What's new</h2>
     <ul>
       <li>This site has just been rebuilt with a fresh, mobile-friendly design. It's still a work in progress.</li>
-      <li>Latest <a href="{{ '/diary/' | url }}">diary</a> entries: November 2026.</li>
+      <li><a href="{{ '/diary/' | url }}">Diary</a> updated through {{ (collections.diaryMonth[0].data.month + "-01") | formatDate("LLLL yyyy") }}.</li>
     </ul>
   </aside>
 </div>

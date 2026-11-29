@@ -1,0 +1,29 @@
+name: Link check
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+  schedule:
+    # Weekly, so third-party link rot (external sites going away) is caught
+    # even on weeks with no content change — not just when a page is edited.
+    - cron: "0 9 * * 1"
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Checks every internal and external link in the built site. A
+      # failure here is informational, not a deploy blocker — this is a
+      # separate workflow from deploy.yml on purpose. Note: a 403 on a
+      # large institutional site (council/government/heritage sites, etc.)
+      # is often that site blocking automated requests, not a genuinely
+      # dead link — check manually in a browser before "fixing" one.
+      - run: npm run check-links
